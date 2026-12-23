@@ -1,0 +1,7 @@
+{
+  "original": "lafc/evict_value_dataset_v1.py",
+  "original_sha256": "4a8f5a2b27ebb7811ee514ce625a6949c223c0e4524f7b0536cf1140e53fc559",
+  "function_sha256": "20618d5f425a1725aa5e976daecef46590a7feab849c7a20bdcf5fbd86f56f46",
+  "reference_function_verbatim": true,
+  "no_real_fixture_rights_inferred": true
+}

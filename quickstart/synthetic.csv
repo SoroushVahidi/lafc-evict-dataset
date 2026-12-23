@@ -1,0 +1,5 @@
+trace_family,capacity,decision_id,horizon,candidate_page_id,y_loss,candidate_recency_rank,recent_candidate_request_rate
+synthetic,2,first,2,a,1,0,1
+synthetic,2,first,2,b,0,1,0
+synthetic,2,second,2,b,0,0,0
+synthetic,2,second,2,c,0,1,0
