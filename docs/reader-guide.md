@@ -4,11 +4,11 @@
 
 [Dataset overview, releases, citation and contact](../README.md). Run commands from the repository or extracted ZIP root.
 
-This proposed reader accompanies the five-family v1.0 release. The GitHub dataset at revision `29e8c1713c192120f0eca219e522dd0c2298e7e0` already provides a synthetic walkthrough, a real Wiki shard loader, split masks and an alternative pair builder. This guide describes the privately tested reader proposal. Its commands are available in this tree.
+Use the checkout or the code-only ZIP attached to [reader v1.0.0](https://github.com/SoroushVahidi/lafc-evict-dataset/releases/tag/lafc-evict-reader-v1.0.0). The input is five-family dataset v1.0. The unversioned Hub branch is legacy Wiki-only. Source and permission notices are in [THIRD_PARTY_DATA](../THIRD_PARTY_DATA.md).
 
 ### Start with one decision
 
-From the extracted ZIP root, run the synthetic check with the standard Python library.
+From the checkout or extracted ZIP root, run the synthetic check with the standard Python library.
 
     python3 reader.py smoke
 
@@ -20,6 +20,10 @@ For the real example and guarded comparison, use CPython 3.11.17 on Linux x86-64
 
 The example fetches a pinned manifest (28,425 bytes) and one Alibaba Block test shard (1,218,368 bytes). It prints the 32 residents in oldest-first order and their stored and replayed losses. At request 16,448, K=32 and H=4 there are 31 minimizers and 31 unequal-cost pairs. Read `example-results/real-example.json` for the incoming page, four requests, released endpoints, regenerated vector and every strict pair of zero-based ranks. Only uniquely compatible ordered LRU transitions qualify. Raw upstream requests are a separate provenance question. Add `--offline` to use the same two verified files without network access. An occupied output directory or wrong digest stops the command.
 
+The incoming ID is 5783806464. The suffix is 925152768, 35034587136, 20146611520, 388282880. Zero-based rank 7 costs four misses and each other rank costs three. An automated cold test spent 0.63 s downloading and replaying after environment installation (6.26 s for wheels on that machine). Network speed and installation costs vary. For a dependency error, use the pinned interpreter and run `.venv/bin/python -m pip check`. For a missing offline file, fetch the pinned inputs online first. After an interrupted run, use a fresh output directory. Keep digest verification enabled.
+
+[Generate all 496 pairs for this real decision](example-pairs.md). [Reconstruct retained labels](label-reconstruction.md) from the earliest supported inputs for each family.
+
 ### Choose the calculation
 
     .venv/bin/python reader.py guarded-refit --cache public-cache --out guarded-results
@@ -30,6 +34,8 @@ The first command verifies all 168 candidate partitions, selects the training an
 After the first command finishes, the second command uses its locally generated aggregate table to check margins, ordering probabilities and marked laws. Add `--certificates` to verify weighted coverage from these same counts. The arithmetic route does not establish the provenance of its counts. The code-only distribution omits precomputed benchmark counts. To check counts from a separately authorized source, pass its CSV explicitly with `--cells`. See [claims, costs and expected results](../claim-to-command.md), [training and orientation](../examples/guarded-comparison/README.md), [source-to-segment table](../source-segments.csv), [per-family notices](../THIRD_PARTY_DATA.md) and [software license](../LICENSE).
 
 ### Historical and restricted routes
+
+For prospective weighting from a supplied window summary, see the [claim and command table](../claim-to-command.md).
 
 The earlier frozen interface in [REPRODUCE.md](../REPRODUCE.md) requires the authorized archived model and checks its exact digest. New fits have their own provenance. Prospective replay additionally requires restricted per-cell losses and dense ranks. Neither input is distributed. The public-ID pair builder supplies an alternative population. Exact historical S0 selection required a private Wiki ordering sidecar: public ordering left 252,384 unmatched oriented identities on each side, all tied.
 
