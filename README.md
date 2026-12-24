@@ -4,6 +4,8 @@ At a full-cache miss, which resident would cost the fewest misses to evict? LAFC
 
 From this repository, run **`make -C quickstart smoke`** with Python 3.12. Expect one strict pair and one scorer disagreement. This offline check uses two synthetic decisions. The [quickstart](quickstart/README.md) also includes a checked loader for one 288 KB released partition, an executable notebook and a streaming pair builder.
 
+The proposed [finite-horizon reader guide](docs/reader-guide.md) covers one informative Alibaba decision and a guarded comparison from pinned public rows. It accompanies *LAFC-Evict: Structural Limits and Sampling Reliability in Finite-Horizon Eviction Supervision*.
+
 | Version | Contents | Download |
 |---|---|---|
 | v1.0 | Five processed streams. 277,995,072 candidate rows, 2,363,286 decision-horizon groups and one million sampled pairs. | [Immutable Hub revision](https://huggingface.co/datasets/SoroushVahidi/lafc-evict/tree/37173bc96de2a615455bf9713bb90d846156af29) or `s3://lafc-evict-open-data/v1.0/` via the [AWS registry](https://registry.opendata.aws/lafc-evict/) |
