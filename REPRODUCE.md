@@ -1,8 +1,8 @@
 # Reproduce the five-family eviction benchmark
 
-Start with `python3 reproduce.py smoke` from the top of the extraction. The two synthetic decisions contain one strict pair and one scorer disagreement. This exercises the offline example and notebook. The real-data workflow uses the five-family v1.0 release. Wiki2018 v0.3 and the separate BrightKite companion are different populations.
+Start with the [reader guide](docs/reader-guide.md) for the one-shard example, public guarded refit and local guarded count arithmetic. For prospective results, use the checkout’s [source-to-score workflow](prospective-reader/README.md) or [supplied-count calculator](prospective-summary/README.md). This page documents the older frozen and array-replay interfaces.
 
-## Guarded comparison and coverage
+## Archived guarded coefficients and coverage
 
 On Linux x86-64 use CPython 3.11.17, a C++17 compiler (tested with GCC 13.3) and the supplied software lock. Prepare an environment once:
 
@@ -31,7 +31,7 @@ Use NumPy 1.24.3 PCG64, restarted per horizon and family/capacity with seed 1021
 
 tickets.json records the group and both oriented-index hashes, the alternate triangular-ticket result and the number of changed attempts. Hash row-major little-endian int64 group indices and unsigned bytes for the two rank vectors. In the worked stratum (seed 1053), the archived left and right hashes begin 6d10b75f and f831efc6. examples/ticket-identities.json gives full hashes. The archived fitting source orders these RNG operations explicitly; agreement with performance estimates was not used to choose them.
 
-## Prospective mode and limits of access
+## Replay from archived loss and rank arrays
 
 With CPython 3.12.3 and examples/prospective/requirements.lock, run `python reproduce.py prospective --authorized-inputs INPUT --out prospective-result`. This mode requires a separately authorized index with 20 window/capacity cells and aligned loss and dense-rank arrays, described in examples/prospective/README.md. They are absent from the public release. It replays stored losses and scores into 240 exact rows, 120 probability rows and family-weighted summaries. Computing a gap from published bins verifies arithmetic alone. Production of the original labels, scores and windows is upstream.
 
@@ -39,7 +39,7 @@ With CPython 3.12.3 and examples/prospective/requirements.lock, run `python repr
 
 The public generator revision is e9ac132c0aba12c640b0663af8c8bb6c946e81e1 in SoroushVahidi/Augmented-caching. The synthetic replay carries its function fingerprint and notice in quickstart/. The five-family v1.0 repackaging uses scripts/build_v1_five_family_release.py in the dataset checkout. The release stores finite-horizon forced-victim losses, historical hash splits and public identifiers. The guarded replay uses horizons 4, 8 and 16, capacities 32 through 256, and a common 16-request guard on 30k/40k/50k boundaries. Later optimized labelers do not establish historical generator identity.
 
-Use the top-level command in this guide for v1.0. The tiny CSV baseline in examples/load_and_evaluate_baseline.py and older export, decision-view and pair-view scripts retain their historical layouts and dependencies. They are preserved in the pinned repository. The frozen coefficient and prospective input files require rights review. Observe LICENSE, THIRD_PARTY_DATA.md, the generator notice and each upstream family's terms before reuse.
+Use the reader guide for public v1.0 workflows. The tiny CSV baseline in examples/load_and_evaluate_baseline.py and older export, decision-view and pair-view scripts retain their historical layouts and dependencies. They are preserved in the pinned repository. The frozen coefficient and prospective input files require rights review. Observe LICENSE, THIRD_PARTY_DATA.md, the generator notice and each upstream family's terms before reuse.
 
 | Claim | Entry point | Evidence available to a reader |
 |---|---|---|
@@ -47,9 +47,9 @@ Use the top-level command in this guide for v1.0. The tiny CSV baseline in examp
 | Released real decision | example | Public candidate partitions; labels and independent replay are reported separately |
 | Guarded counts, frozen comparison and coverage | guarded or offline | Public v1.0 partitions plus separately authorized parameters |
 | Matched training inputs and refit | refit | Public v1.0 partitions and pinned environment |
-| Prospective weighting | prospective | Authorized loss/rank arrays only |
+| Archived prospective array replay | prospective | Separately authorized loss and rank arrays |
 | Alternative pair selection | quickstart/pair_builder.py | Complete sorted group CSV; exact historical reselection remains unavailable |
 
-The standalone extraction is the runnable subset of the pinned repository. Start with REPRODUCE.md here; historical paths in the repository README resolve in the full checkout. The non-Wiki example writes a strict pair list for one decision only. The release census streams histograms and never constructs all resident pairs.
+The standalone extraction is the runnable subset of the pinned repository. Start with the linked reader guide; historical paths in the repository README resolve in the full checkout. The non-Wiki example writes a strict pair list for one decision only. The release census streams histograms and never constructs all resident pairs.
 
 Three historical scripts in analysis/sigmod_target_discriminativeness_20260913/scripts/ (01_decision_view_analysis.py, 02_candidate_level_analysis.py and 03_pairwise_analysis.py) assume the older v0.1 layout. Use the census and guarded comparison above for v1.0. The historical regenerate_pairwise_v2.py also relies on historical inputs; use the documented streaming builder for a newly selected sample. The [generator entry point](https://github.com/SoroushVahidi/Augmented-caching/blob/e9ac132c0aba12c640b0663af8c8bb6c946e81e1/scripts/build_evict_value_dataset_wulver_v1.py) in the separate generator repository consumes a trace manifest and WulverDatasetConfig; public candidate rows are downstream of that step.

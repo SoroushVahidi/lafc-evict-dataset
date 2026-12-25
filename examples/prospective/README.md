@@ -1,4 +1,6 @@
-# Prospective scorer replay
+# Replay from archived prospective arrays
+
+To fit and score public inputs, follow the [checkout procedure](../../prospective-reader/README.md). The interface below takes previously produced arrays.
 
 With CPython 3.12 and the dependencies in requirements.lock installed, run offline from an extracted candidate directory:
 

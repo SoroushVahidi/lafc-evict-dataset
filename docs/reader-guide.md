@@ -4,7 +4,7 @@
 
 [Dataset overview, releases, citation and contact](../README.md). Run reader.py commands from the checkout or the extracted reader ZIP.
 
-Use the **checkout** for the pair export, source reconstruction and window weighting. For smoke, the real example, guarded refitting and count arithmetic, use the checkout or the code-only ZIP attached to [reader v1.0.0](https://github.com/SoroushVahidi/lafc-evict-dataset/releases/tag/lafc-evict-reader-v1.0.0). The input is five-family dataset v1.0. The unversioned Hub branch is legacy Wiki-only. Source and permission notices are in [THIRD_PARTY_DATA](../THIRD_PARTY_DATA.md).
+Smoke, the real example, guarded refitting and guarded count arithmetic work in either distribution. Pair export, source reconstruction, prospective scoring and window weighting require the checkout. Use the pinned five-family dataset v1.0; the unversioned Hub branch is legacy Wiki-only. See [source terms](../THIRD_PARTY_DATA.md).
 
 ### Start with one decision
 
@@ -31,11 +31,13 @@ The incoming ID is 5783806464. The suffix is 925152768, 35034587136, 20146611520
 
 The first command verifies all 168 candidate partitions, selects the training and validation tickets, fits three horizon-specific models and scores every guarded cell using those new fits. It also derives the marked laws and runs the S2 enclosure, S3 one-sided inversion ceiling and an independent bisection check. The fitted vectors are generated locally and must remain outside a redistributed ZIP. For a disconnected test, stage the verified public cache separately and add `--offline`. Start each operation with an empty output directory.
 
-After the first command finishes, the second command uses its locally generated aggregate table to check margins, ordering probabilities and marked laws. Add `--certificates` to verify weighted coverage from these same counts. The arithmetic route does not establish the provenance of its counts. The code-only distribution omits precomputed benchmark counts. To check counts from a separately authorized source, pass its CSV explicitly with `--cells`. See [claims, costs and expected results](../claim-to-command.md), [training and orientation](../examples/guarded-comparison/README.md), [source-to-segment table](../source-segments.csv), [per-family notices](../THIRD_PARTY_DATA.md) and [software license](../LICENSE).
+After the first command finishes, the second command uses its locally generated aggregate table to check margins, ordering probabilities and marked laws. Add `--certificates` to verify weighted coverage from these same counts. The arithmetic route does not establish the provenance of its counts. The guarded joint table is generated locally. To check counts from a separately authorized source, pass its CSV explicitly with `--cells`. See [claims, costs and expected results](../claim-to-command.md), [training and orientation](../examples/guarded-comparison/README.md), [source-to-segment table](../source-segments.csv), [per-family notices](../THIRD_PARTY_DATA.md) and [software license](../LICENSE).
 
-### Historical and restricted routes
+### Prospective scoring and weighting
 
-Use the checkout for [prospective scoring from public inputs](../prospective-reader/README.md) or [exact arithmetic from the supplied counts](../prospective-summary/README.md).
+For an independent comparison, follow the checkout’s [public source-to-score procedure](../prospective-reader/README.md). It fits both scorers from public training rows and scores the registered windows. For weighting alone, the checkout ships [20 signed-step rows](../prospective-summary/statistics/window-steps.csv) and a [calculator](../prospective-summary/README.md). Count arithmetic begins after scoring.
+
+### Historical replay
 
 The earlier frozen interface in [REPRODUCE.md](../REPRODUCE.md) requires the authorized archived model and checks its exact digest. New fits have their own provenance. The archived array-replay command additionally requires restricted per-cell losses and dense ranks. Neither input is distributed. The public-ID pair builder supplies an alternative population. Exact historical S0 selection required a private Wiki ordering sidecar: public ordering left 252,384 unmatched oriented identities on each side, all tied.
 

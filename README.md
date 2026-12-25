@@ -4,9 +4,9 @@ At a full-cache miss, which resident would cost the fewest misses to evict? LAFC
 
 From this repository, run **`make -C quickstart smoke`** with Python 3.12. Expect one strict pair and one scorer disagreement. This offline check uses two synthetic decisions. The [quickstart](quickstart/README.md) also includes a checked loader for one 288 KB released partition, an executable notebook and a streaming pair builder.
 
-Use the **repository checkout** for the worked pair export, source-reconstruction tools and window-weight calculator. The **standalone v1.0.0 ZIP** supports smoke, the one-shard example, guarded refit and count arithmetic. Its bundled guide retains release-time proposal wording. The checkout also includes [prospective scoring from request windows](prospective-reader/README.md) and [exact arithmetic from window counts](prospective-summary/README.md).
+Use the **repository checkout** for [prospective scoring from public request windows](prospective-reader/README.md), [arithmetic from supplied prospective counts](prospective-summary/README.md), the [496-pair export](docs/example-pairs.md) and [source reconstruction](docs/label-reconstruction.md). Use either the checkout or the **standalone reader ZIP** for smoke, the one-shard Alibaba example, guarded refitting and arithmetic on locally generated guarded counts.
 
-For a real decision, follow the [reader guide](docs/reader-guide.md) or download the [reader v1.0.0 ZIP](https://github.com/SoroushVahidi/lafc-evict-dataset/releases/tag/lafc-evict-reader-v1.0.0). The example needs two files totaling 1,246,793 bytes. The five-family **dataset v1.0** is a separate version. It accompanies *LAFC-Evict: Structural Limits and Sampling Reliability in Finite-Horizon Eviction Supervision*.
+For a real decision, follow the [reader guide](docs/reader-guide.md) or select the standalone reader asset on the [releases page](https://github.com/SoroushVahidi/lafc-evict-dataset/releases). The example needs two files totaling 1,246,793 bytes. The five-family **dataset v1.0** is a separate version. It accompanies *LAFC-Evict: Structural Limits and Sampling Reliability in Finite-Horizon Eviction Supervision*.
 
 | Version | Contents | Download |
 |---|---|---|
