@@ -1,0 +1,32 @@
+{
+  "twemcache-31-94b44e77": {
+    "file": "twemcache-31-94b44e77.json.gz",
+    "requests": 50000,
+    "bytes": 5931058,
+    "compressed_bytes": 316904,
+    "sha256": "94b44e77e728ae74598243072c0fa53f89d3598db7ff3cafc27f6f4127b89ad7",
+    "compressed_sha256": "ad707378cbd463209f5d2ce122c4953b828650b9d0dc3d4e9a4fa145c06cc60f",
+    "start": 1550000,
+    "end": 1600000
+  },
+  "twemcache-5-520b74c8": {
+    "file": "twemcache-5-520b74c8.json.gz",
+    "requests": 50000,
+    "bytes": 6214981,
+    "compressed_bytes": 328592,
+    "sha256": "520b74c8cee2c5a2fb130311c455d2288aa119a86168807c18047ab940719e95",
+    "compressed_sha256": "f58e2f6e7d81469c6f60b5cc7539f9997302b884f22ea8013e9ff90ca079a458",
+    "start": 250000,
+    "end": 300000
+  },
+  "twemcache-8-87d65438": {
+    "file": "twemcache-8-87d65438.json.gz",
+    "requests": 50000,
+    "bytes": 5986429,
+    "compressed_bytes": 312930,
+    "sha256": "87d65438212bc8af8b222a5f5a5e4af19f3628b3647b642e1903a3e20e71efba",
+    "compressed_sha256": "15b596b9405fc56694d5bb75597da72c3d1e7084f06beb562bc5a5f3deb3ceb8",
+    "start": 400000,
+    "end": 450000
+  }
+}

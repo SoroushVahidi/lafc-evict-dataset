@@ -1,0 +1,62 @@
+[
+  {
+    "family": "metakv",
+    "source": "metakv-aligned-head",
+    "block": 1,
+    "start": 50000,
+    "end": 100000,
+    "fingerprint": "87aea19dc95b0fc7cfb493710fa546dc5824a910311f19ef8d13c414213dd5f5",
+    "reason": "eligible",
+    "window": "metakv-1-87aea19d",
+    "synthetic": false,
+    "retained_source_sha256": "a428546874ef8a00672b25ebab98c90f585108b85ac43da949915b92794f9441"
+  },
+  {
+    "family": "twemcache",
+    "source": "cluster26-sample100",
+    "block": 31,
+    "start": 1550000,
+    "end": 1600000,
+    "fingerprint": "94b44e77e728ae74598243072c0fa53f89d3598db7ff3cafc27f6f4127b89ad7",
+    "reason": "eligible",
+    "window": "twemcache-31-94b44e77",
+    "synthetic": false,
+    "retained_source_sha256": "79384e238de23d38ac7c73a1c689dc694721f271101bf1e6f0edc1c160acc9c7"
+  },
+  {
+    "family": "twemcache",
+    "source": "cluster26-sample100",
+    "block": 5,
+    "start": 250000,
+    "end": 300000,
+    "fingerprint": "520b74c8cee2c5a2fb130311c455d2288aa119a86168807c18047ab940719e95",
+    "reason": "eligible",
+    "window": "twemcache-5-520b74c8",
+    "synthetic": false,
+    "retained_source_sha256": "79384e238de23d38ac7c73a1c689dc694721f271101bf1e6f0edc1c160acc9c7"
+  },
+  {
+    "family": "twemcache",
+    "source": "cluster26-sample100",
+    "block": 8,
+    "start": 400000,
+    "end": 450000,
+    "fingerprint": "87d65438212bc8af8b222a5f5a5e4af19f3628b3647b642e1903a3e20e71efba",
+    "reason": "eligible",
+    "window": "twemcache-8-87d65438",
+    "synthetic": false,
+    "retained_source_sha256": "79384e238de23d38ac7c73a1c689dc694721f271101bf1e6f0edc1c160acc9c7"
+  },
+  {
+    "family": "wiki2018",
+    "source": "documented-en-hour-export",
+    "block": 1,
+    "start": 50000,
+    "end": 100000,
+    "fingerprint": "887c4b03ab3c0feefc291335c09cb349ec68d8bb357872ea779f889d1e958792",
+    "reason": "eligible",
+    "window": "wiki2018-1-887c4b03",
+    "synthetic": true,
+    "retained_source_sha256": "9596c4bd63383ba9b2acfd7f409b03b0df48d3369c5da16e5e103ce3c407e6df"
+  }
+]

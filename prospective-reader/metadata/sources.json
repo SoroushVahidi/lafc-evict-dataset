@@ -1,0 +1,23 @@
+{
+  "metakv": {
+    "url": "https://cache-datasets.s3.amazonaws.com/cache_dataset_txt/2022_metaKV/kvcache_202206/kvcache_traces_1.csv.zst",
+    "bytes": 6291456,
+    "sha256": "a5bd0878d700ac692bb3f207569ee9205e955e2e8da4a3a77d8fbf168f0eff68",
+    "scope": "compressed prefix",
+    "held_sha256": "a428546874ef8a00672b25ebab98c90f585108b85ac43da949915b92794f9441"
+  },
+  "wiki2018": {
+    "url": "https://dumps.wikimedia.your.org/other/pageviews/2024/2024-01/pageviews-20240101-000000.gz",
+    "bytes": 25165824,
+    "sha256": "4e959700925f465018517f7bc461b7431640cfc2035d871b08684f667caa2fb9",
+    "scope": "compressed prefix",
+    "held_sha256": "9596c4bd63383ba9b2acfd7f409b03b0df48d3369c5da16e5e103ce3c407e6df"
+  },
+  "twemcache": {
+    "url": "https://ftp.pdl.cmu.edu/pub/datasets/twemcacheWorkload/open_source/sample100/cluster26.sort.sample100.zst",
+    "bytes": 13922987,
+    "sha256": "79384e238de23d38ac7c73a1c689dc694721f271101bf1e6f0edc1c160acc9c7",
+    "scope": "complete compressed source",
+    "held_sha256": "79384e238de23d38ac7c73a1c689dc694721f271101bf1e6f0edc1c160acc9c7"
+  }
+}

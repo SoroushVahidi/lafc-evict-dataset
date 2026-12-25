@@ -2,9 +2,9 @@
 
 *LAFC-Evict: Structural Limits and Sampling Reliability in Finite-Horizon Eviction Supervision*
 
-[Dataset overview, releases, citation and contact](../README.md). Run commands from the repository or extracted ZIP root.
+[Dataset overview, releases, citation and contact](../README.md). Run reader.py commands from the checkout or the extracted reader ZIP.
 
-Use the checkout or the code-only ZIP attached to [reader v1.0.0](https://github.com/SoroushVahidi/lafc-evict-dataset/releases/tag/lafc-evict-reader-v1.0.0). The input is five-family dataset v1.0. The unversioned Hub branch is legacy Wiki-only. Source and permission notices are in [THIRD_PARTY_DATA](../THIRD_PARTY_DATA.md).
+Use the **checkout** for the pair export, source reconstruction and window weighting. For smoke, the real example, guarded refitting and count arithmetic, use the checkout or the code-only ZIP attached to [reader v1.0.0](https://github.com/SoroushVahidi/lafc-evict-dataset/releases/tag/lafc-evict-reader-v1.0.0). The input is five-family dataset v1.0. The unversioned Hub branch is legacy Wiki-only. Source and permission notices are in [THIRD_PARTY_DATA](../THIRD_PARTY_DATA.md).
 
 ### Start with one decision
 
@@ -35,9 +35,9 @@ After the first command finishes, the second command uses its locally generated 
 
 ### Historical and restricted routes
 
-For prospective weighting from a supplied window summary, see the [claim and command table](../claim-to-command.md).
+Use the checkout for [prospective scoring from public inputs](../prospective-reader/README.md) or [exact arithmetic from the supplied counts](../prospective-summary/README.md).
 
-The earlier frozen interface in [REPRODUCE.md](../REPRODUCE.md) requires the authorized archived model and checks its exact digest. New fits have their own provenance. Prospective replay additionally requires restricted per-cell losses and dense ranks. Neither input is distributed. The public-ID pair builder supplies an alternative population. Exact historical S0 selection required a private Wiki ordering sidecar: public ordering left 252,384 unmatched oriented identities on each side, all tied.
+The earlier frozen interface in [REPRODUCE.md](../REPRODUCE.md) requires the authorized archived model and checks its exact digest. New fits have their own provenance. The archived array-replay command additionally requires restricted per-cell losses and dense ranks. Neither input is distributed. The public-ID pair builder supplies an alternative population. Exact historical S0 selection required a private Wiki ordering sidecar: public ordering left 252,384 unmatched oriented identities on each side, all tied.
 
 In the base Git tree, the two historical scripts [regenerate_pairwise.py](https://github.com/SoroushVahidi/lafc-evict-dataset/blob/29e8c1713c192120f0eca219e522dd0c2298e7e0/analysis/pairwise_provenance_repair_20260913/scripts/regenerate_pairwise.py) and [regenerate_pairwise_v2.py](https://github.com/SoroushVahidi/lafc-evict-dataset/blob/29e8c1713c192120f0eca219e522dd0c2298e7e0/analysis/pairwise_provenance_repair_20260913/scripts/regenerate_pairwise_v2.py) assume v0.1 and the author's former directory layout. Treat them as archival. The extracted reader is self-contained and omits those scripts. Default Hub main describes a legacy release; follow [the five-family pin](https://huggingface.co/datasets/SoroushVahidi/lafc-evict/tree/37173bc96de2a615455bf9713bb90d846156af29) or verify AWS v1.0 objects against that revision's manifest.
 

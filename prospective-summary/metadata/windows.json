@@ -1,0 +1,22 @@
+[
+  {
+    "window": "metakv-1-87aea19d",
+    "family": "metakv"
+  },
+  {
+    "window": "twemcache-31-94b44e77",
+    "family": "twemcache"
+  },
+  {
+    "window": "twemcache-5-520b74c8",
+    "family": "twemcache"
+  },
+  {
+    "window": "twemcache-8-87d65438",
+    "family": "twemcache"
+  },
+  {
+    "window": "wiki2018-1-887c4b03",
+    "family": "wiki2018"
+  }
+]
