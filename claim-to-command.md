@@ -1,30 +1,44 @@
-# Claims, inputs and costs
+# Claims, inputs and expected results
 
-Root reader commands run in the checkout and standalone ZIP. Use the checkout for the worked pair export, retained-source reconstruction and prospective workflows. Start with the [reader guide](docs/reader-guide.md) and a fresh output path. With `--out guarded-results`, `guarded-refit` creates `guarded-results/refitted/replay/joint-cells.csv` locally. Pass that file to `reader.py arithmetic`. The checkout separately supplies `prospective-summary/statistics/window-steps.csv` for prospective arithmetic. Archived runtimes below are workstation measurements; transfer and setup times vary.
+Run commands from the distribution root after the [reader setup](docs/reader-guide.md). A decision is a full-cache miss. A group fixes the decision, capacity and horizon. A strict pair consists of two residents with unequal forced-eviction losses. Recovery measures how often a sample gives the reference scorer ordering on a fixed population.
 
-| Scope and input | Command | Expected observation | Dependencies, storage and runtime |
-|---|---|---|---|
-| Public today, synthetic logic at dataset Git HEAD | `python3 quickstart/exercise.py` | Synthetic scorer disagreement and forced-victim checks | Standard library, kilobytes, runtime machine dependent |
-| Public synthetic entry | `python3 reader.py smoke` | Synthetic walkthrough and notebook checks exit zero | Standard library, no data fetch |
-| Public informative label, pinned public Alibaba test shard | `python reader.py example --out case` | 32 ordered residents, four reconstructed future requests, 31 minimizers and 31 strict pairs | Pinned 3.11 stack, about 1.25 MB of downloaded bytes; seconds on a local copy, transfer time unknown |
-| Public guarded fit and score, five-family v1.0 public candidate objects | `python reader.py guarded-refit --out guarded-results` | For 468,198 guarded groups across all capacities: 39,145,890 strict pairs, net 645,720, 60 ordered joint tables; at 1,000 attempts S1 18.1717%, S6 99.5798% | 1.1 GiB objects plus environment, outputs and temporary space (allow several GiB). Prior component fits about 19 s, scoring about 42 s, certificates about 79 s; anonymous online refit and certificates took 401.78 s in a separate run |
-| Arithmetic from locally scored counts | `python reader.py arithmetic --cells guarded-results/refitted/replay/joint-cells.csv --out sums` | Same margins, probabilities and exact marked laws | 60 aggregate rows and pinned Python stack; no Parquet, coefficients or fetch; runtime machine dependent |
-| Certificates from locally scored counts | `python reader.py arithmetic --cells guarded-results/refitted/replay/joint-cells.csv --certificates --out bounds` | S2 all-trial coverage [0.803931022202485879, 0.803932335658759680]; S3 inversion upper bound 0.925603958322913728 at 10,000 attempts | Same rows, GCC 13.3 on Linux x86-64, C++17 and documented long-double assumptions; previous kernel sequence about 79 s |
-| Release-wide census, separate from guarded acquisition | `python reproduce.py offline --models AUTHORIZED.json --cache public-cache --out frozen` | 170 Parquet objects include 168 candidate partitions, 277,995,072 candidate rows and 199,270,257 strict pairs | Full verified public candidate cache; combined archival interface also requires frozen coefficients. Census-only kernel: create an empty output directory and invoke `python examples/release_example.py public-cache EMPTY_DIRECTORY offline` with all candidate objects verified. Prior full census seconds to minutes, runtime machine dependent |
-| Retained source identity and ordered IDs | See each verification command in `source-segments.csv` | Both hashes and all 50,000 processed positions match, or an explicit error | Standard library, separately acquired files; runtime varies |
-| Public prospective scoring | Follow the [source-to-score guide](prospective-reader/README.md) | Refit both scorers and regenerate 20 window/capacity cells and 240 exact comparison rows | Public training rows, MetaKV and Wiki prefixes, and three registered Twemcache subsets; use the pinned environments and documented CPU setting. |
-| Prospective arithmetic | Follow the [count calculator](prospective-summary/README.md) with the supplied signed-step table | +0.6321 pp pooled, −0.1384 pp equal informative families | Counts only. |
-| Archived prospective array replay | `python reproduce.py prospective --authorized-inputs AUTHORIZED_DIRECTORY --out prospective` | Contrast and weighting summaries from archived inputs | Separate 3.12 stack, authorized input index, loss and rank arrays; local storage/runtime depend on access |
-
-The guarded training map sorts public IDs, samples group indices without replacement, then draws all first indices followed by all nonzero modular offsets. Orientation and cost filtering follow these draws. For the archived Alibaba training check the mapping retains 98 tickets, versus 95 for direct triangular enumeration. Larger scores favor eviction. The original grid, masks, seeds and validation criterion are in the guarded scorer specification. Numerical tolerances for fitted slopes, scales and validation losses are 1e−6, 1e−12 and 1e−8. Scientific ledgers and certificate endpoints use exact comparison.
-
-### Which claims can a reader reproduce?
-
-| Question | Entry, input and expected result | Scope |
+| Question | Command or procedure | Reference observation and cost |
 |---|---|---|
-| Can an eviction profile occur? | Main Theorem 1 and its construction in Supplement S3. For a small worked example run `python3 reader.py smoke`. | Proof concerns multiplicities above the minimum, given fresh IDs and a common LRU suffix. The fixture checks instances. |
-| How sparse are the labels? | Acquire v1.0 with `python reproduce.py acquire --cache public-cache`, then create an empty counts directory and run the census-only kernel above. Expect 199,270,257 strict of 24,791,643,360 unordered pairs. | All historical splits. The 168 candidate files suffice. |
-| Can one inspect the omitted view? | [One-group export and iterator](docs/example-pairs.md), using the one-shard cache. Expect 496 pairs, 465 ties. | One real decision. All-pair time grows quadratically per group. |
-| Can the guarded ordering and coverage be recovered? | Follow guarded-refit, then arithmetic above. Tickets use PCG64 with seed 1021 + 800 × family index + capacity (family order in recipe.py). From eligible chronological groups sharing their historical role, choose up to 512 training and 256 validation indices without replacement and sort. Draw 64 first indices per group in a vector, then nonzero modular offsets in a second vector. Orient by increasing index in sorted public IDs, drop equal losses and label the cheaper resident. | Larger model score favors eviction. Reusing archived coefficients is a separate permission-dependent comparison. |
-| Does workload weighting change the prospective sign? | Supply one CSV row per window with header `family,window,strict,gap_pp`. Use the logistic-minus-recency column in percentage points from Supplement Tables S3–S4. For zero strict support leave the gap blank. Run `python3 reader_support/window_weights.py windows.csv`. Pool by strict pairs, or average windows within each informative family then families equally. | Display-rounded inputs reproduce the sign reversal approximately. Unrounded summaries yield +0.6321 and −0.1384 percentage points. This arithmetic uses supplied summaries. For exact count arithmetic see the [window summary](prospective-summary/README.md). For independent scoring see the [prospective reader](prospective-reader/README.md), which fits from public rows and regenerates the 20 cells. |
-| Can other sensitivities be replayed? | For chronological splits see quickstart/splits.py. For historical work see the [archival analysis index](https://github.com/SoroushVahidi/lafc-evict-dataset/blob/00e6e925268e2c7b7da93bc5e0b3e46fea314b9f/analysis/README.md). Use [source reconstruction](docs/label-reconstruction.md) for the five retained sequences. | An earlier horizon study on a different grid is a different experiment. The reader has no one-command replay for the 512-request sweep, deployed SIEVE/learned selectors, complete policy factorial, historical bootstrap or runtime study. Those remain secondary evidence in the paper. |
+| Does the evaluator handle ties? | `python3.12 reader.py smoke` | Two synthetic decisions, one strict pair and one scorer disagreement. Checks 4,224 forced-victim outcomes and executes the notebook code cells. Standard library, no download. |
+| What happened at one actual decision? | `.venv/bin/python reader.py example --cache public-cache --out case` | Alibaba Block, K=32, H=4, t=16448. Replays 32 losses, finds 31 minimizers and 31 strict pairs. Pinned manifest and shard total 1,246,793 bytes. |
+| How many pairs are unequal across the release? | [Verify the public cache and run the census kernel](REPRODUCE.md#public-candidate-census) | 199,270,257 strict of 24,791,643,360 pairs and 277,995,072 rows. All 168 candidate partitions, about 1.1 GiB. |
+| Can refitting recover the guarded comparison? | `.venv/bin/python reader.py guarded-refit --cache public-cache --out guarded-results` | Fits new models using [training tickets](REPRODUCE.md#ticket-specification), scores 60 cells and runs certificates. Allow several GiB beyond the cache. One automated online run took 401.78 s after setup. |
+| Can counts alone reproduce the probabilities? | `.venv/bin/python reader.py arithmetic --cells guarded-results/refitted/replay/joint-cells.csv --out sums` | Uses a locally generated 60-row table. Add `--certificates` and choose a new destination for a separate certificate check. No data fetch. |
+| Can the published pair view be supplemented? | Checkout: [export an entire group](docs/example-pairs.md) | 496 pairs, including 465 ties, for the one decision. Time grows quadratically with resident count. |
+| Can the retained inputs be reconstructed? | Checkout: [source-to-label procedures](docs/label-reconstruction.md) | Provider objects, transformations, checksums and ordered comparisons. Historical attribution gaps remain for Twemcache and Wiki. |
+| Does the prospective sign transfer? | Checkout: [fit and score public requests](prospective-reader/README.md) | Train logistic and histogram boosting, score 20 cells, then aggregate 240 exact rows. Linux x86-64, libzstd, two pinned environments, NUMBA_OPT=0; allow at least 8 GiB beyond the candidate cache. The reference producer recorded about 148 s after staging. |
+| Can the same window weights be checked without scoring? | Checkout: [run the supplied-count calculator](prospective-summary/README.md) | 20 signed-step rows yield 120 probability rows. Three disjoint Twemcache windows share one sampled source. |
+| Can archived inputs be replayed? | [Frozen model](REPRODUCE.md#frozen-guarded-replay) or [loss and rank arrays](examples/prospective/README.md) | Requires separately authorized inputs. |
+
+### Guarded reference values
+
+At 1,000 attempts, recovery of logistic over recency was 18.1716768% under S1 (uniform pair) and 99.5797739% under S6 (uniform strict pair). The public-row refit gave 468,198 groups across all capacities and a net credit difference of 645,720 over 39,145,890 strict pairs. At 10,000 attempts the S2 coverage enclosure was [0.803931022202485879, 0.803932335658759680]; the S3 inversion ceiling was 0.925603958322913728. See the [scientific reader revision](https://github.com/SoroushVahidi/lafc-evict-dataset/tree/92576595446c5d252fd586b7b0dcff13e5be2d7d) and [coverage calculation](examples/guarded-coverage/README.md).
+
+The reader automatically verifies public files, fit-output seals, cell margins, the normalized marked laws and the S3 bisection check. The automated anonymous refit using the [published guarded implementation](https://github.com/SoroushVahidi/lafc-evict-dataset/tree/00e6e925268e2c7b7da93bc5e0b3e46fea314b9f) supplied sealed outputs to a separate verifier. That comparison checked all 60 nine-bin tables, probabilities and unrounded bounds. A private coefficient comparison met numerical tolerances despite byte differences. A reader needs no archived coefficients to refit or to compare the published scientific values. Exact agreement in one pinned environment does not establish agreement for other library builds.
+
+### Recalculate the weighting from the printed tables (checkout)
+
+Take strict counts from Supplement Table S3 and the logistic-minus-recency **L/R** rows of the **Gap (pp)** column in Table S4. Use one family name for all three TW windows. Wiki-1 supplies no strict pairs and its gap is undefined. From the checkout root:
+
+```sh
+cat > windows.csv <<'CSV'
+family,window,strict,gap_pp
+MetaKV,KV-1,1263140,-1.052
+Twemcache,TW-31,5300545,0.925
+Twemcache,TW-5,4857386,1.006
+Twemcache,TW-8,5207264,0.394
+Wiki,Wiki-1,0,
+CSV
+python3.12 reader_support/window_weights.py windows.csv
+```
+
+Expect +0.6322 pp pooled and −0.1385 pp equal-family using printed inputs. Pooling weights each window by its strict count. Equal-family weighting first averages windows within each informative family, then averages the two family means. The exact integer summaries yield +0.6321 and −0.1384 pp.
+
+### Scope of secondary evidence
+
+Theorem 1 and Supplementary Section S3 give the structural characterization. The synthetic examples exercise particular suffixes. The paper’s matched next-use comparison uses labels on identical states; Section 2 reports 278 opposed pairs among 12,104,020 jointly strict pairs. Supplement Table S1 reports repeated-sampling bias, RMSE, interval availability, conditional coverage and width. The public reader evaluates finite-frame laws and bounds. It has no one-command recreation of those calibration repetitions, the matched next-use study, the complete policy factorial, the historical bootstrap, deployed-selector experiments or timings. The [archival analysis index](analysis/README.md) describes earlier analyses and their populations.

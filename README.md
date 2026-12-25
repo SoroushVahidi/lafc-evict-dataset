@@ -2,11 +2,11 @@
 
 At a full-cache miss, which resident would cost the fewest misses to evict? LAFC-Evict records the result of forcing each possible victim, admitting the incoming page and replaying the same subsequent requests under LRU. A small loss is good. Several residents can attain the same minimum.
 
-From this repository, run **`make -C quickstart smoke`** with Python 3.12. Expect one strict pair and one scorer disagreement. This offline check uses two synthetic decisions. The [quickstart](quickstart/README.md) also includes a checked loader for one 288 KB released partition, an executable notebook and a streaming pair builder.
+From this repository, run **`make -C quickstart smoke PYTHON=python3.12`** with Python 3.12. Of the two resident pairs, one has unequal costs; the two scorers disagree on it. The replay fixture also checks 4,224 forced-victim outcomes. This offline check uses two synthetic decisions. The [quickstart](quickstart/README.md) also includes a checked loader for one 288 KB released partition, an executable notebook and a streaming pair builder.
 
 Use the **repository checkout** for [prospective scoring from public request windows](prospective-reader/README.md), [arithmetic from supplied prospective counts](prospective-summary/README.md), the [496-pair export](docs/example-pairs.md) and [source reconstruction](docs/label-reconstruction.md). Use either the checkout or the **standalone reader ZIP** for smoke, the one-shard Alibaba example, guarded refitting and arithmetic on locally generated guarded counts.
 
-For a real decision, follow the [reader guide](docs/reader-guide.md) or select the standalone reader asset on the [releases page](https://github.com/SoroushVahidi/lafc-evict-dataset/releases). The example needs two files totaling 1,246,793 bytes. The five-family **dataset v1.0** is a separate version. It accompanies *LAFC-Evict: Structural Limits and Sampling Reliability in Finite-Horizon Eviction Supervision*.
+For a real decision, follow the [reader guide](docs/reader-guide.md) or download the [published standalone reader v1.0.2](https://github.com/SoroushVahidi/lafc-evict-dataset/releases/tag/lafc-evict-reader-v1.0.2). The example needs two files totaling 1,246,793 bytes. The five-family **dataset v1.0** is a separate version. It accompanies *LAFC-Evict: Structural Limits and Sampling Reliability in Finite-Horizon Eviction Supervision*.
 
 | Version | Contents | Download |
 |---|---|---|
@@ -37,19 +37,17 @@ After the documented identifier transform, all one million oriented pair rows ag
 
 | Check | Command (from the repository root) | Expected result |
 |---|---|---|
-| Synthetic comparison and replay | `make -C quickstart smoke` | One strict disagreement; 4,224 synthetic replay comparisons |
-| Pinned file and decoder | `python3 quickstart/load_partition.py` | 131,072 Wiki validation rows |
+| Synthetic comparison and replay | `make -C quickstart smoke PYTHON=python3.12` | Two decisions, one strict pair, one scorer disagreement; 4,224 replay comparisons |
+| Pinned file and decoder | [Install PyArrow and load one partition](quickstart/README.md#real-released-rows) | 131,072 Wiki validation rows |
 | Pair enumeration | `python3 quickstart/pair_builder.py --input quickstart/synthetic.csv --strict --out pairs.csv` | One strict pair |
-| Release masks | `python3 quickstart/splits.py decision_view.parquet evaluation-masks-v1` | Two separate mask directories plus denominators |
+| Release masks | [Fetch the decision view and create masks](REPRODUCE.md#decision-view-and-evaluation-masks) | Two separate mask directories plus denominators |
 | Historical evidence | [Analysis index](analysis/README.md) | Frozen tables with their original scope |
 
 ## Source terms
 
 The release documents CC BY 4.0 for [Alibaba Block](https://github.com/alibaba/block-traces) and [Twemcache](https://github.com/twitter/cache-trace), Apache-2.0 for [MetaKV and MetaCDN](https://cachelib.org/docs/Cache_Library_User_Guides/Cachebench_FB_HW_eval/), and CC0 for the [Wiki2018 pageview source](https://dumps.wikimedia.org/other/pageviews/). Wiki requests form a pageview-derived proxy. Consult [third-party notices](THIRD_PARTY_DATA.md), the [source registry](manifests/source_family_registry.yaml) and the [MIT license for repository code](LICENSE). The code license applies to software; each source retains its own data terms.
 
-## Historical material
-
-The [archived article PDF](paper/performance_evaluation/LAFC-Evict-Performance-Evaluation.pdf), its [historical state record](docs/PERFORMANCE_EVALUATION_FINAL_SUBMISSION_STATE.md), and the earlier conference development tree retain their original paths. See the [release verification guide](docs/RELEASE_REVISION_VERIFICATION.md), [workflow history](dataset_card/REPRODUCE.md), [release status](docs/LAFC_EVICT_PUBLICATION_STATE.md) and [tutorial](https://github.com/SoroushVahidi/lafc-evict-tutorial) for related material.
+Earlier papers, submission records and workflow versions are listed in the [archival index](docs/archival-index.md).
 
 ## Acknowledgments / Support
 

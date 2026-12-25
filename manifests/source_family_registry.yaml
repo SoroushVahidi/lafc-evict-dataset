@@ -23,9 +23,9 @@ families:
       attribution text. Provenance confidence: STRONG (family/source/format
       all match; no independently recorded checksum ties our local copy to a
       specific upstream commit, so this is not verified at the byte level).
-      Associated publication already cited in the manuscript bibliography:
-      Yang, Yue, and Rashmi, "A Large-Scale Analysis of Hundreds of
-      In-Memory Cache Clusters at Twitter," OSDI 2020 (`yang2020twemcache`).
+      Associated publication: Juncheng Yang, Yao Yue, and K. V. Rashmi,
+      "A large scale analysis of hundreds of in-memory cache clusters at Twitter,"
+      OSDI 2020, pp. 191–208. https://www.usenix.org/conference/osdi20/presentation/yang
     required_citation: true
     review_status: reviewed_2026_09_15
     recommended_for_v0_2_preview: false
@@ -114,13 +114,12 @@ families:
       "The trace data and document are licensed under CC-4.0" (Creative
       Commons Attribution 4.0 International), linking to the standard CC BY
       4.0 legal text. This is a direct primary-source statement, not a
-      third-party redistributor's claim. Associated publication: the
-      IISWC 2020 paper on Alibaba Cloud block storage workloads referenced
-      from that repository. cacheMon/cache_dataset separately mirrors a
-      distinct, differently-attributed "CloudPhysics" trace (VMware
-      vscsiStats, Waldspurger et al. FAST'15) that is NOT the data used by
-      this project; that mirror is unrelated to this family and must not be
-      cited as this family's source. See dataset_card/LICENSE_DATA.md and
+      third-party redistributor's claim. Li, Wang, Lee, and Shi describe the Alibaba workload in IISWC 2020
+      (https://doi.org/10.1109/IISWC50251.2020.00013). A later cacheMon
+      plain-text Alibaba prefix reproduces the retained head after header
+      insertion. The June download location is unresolved. The separate
+      VMware CloudPhysics vscsiStats trace in the same collection is unrelated.
+      See dataset_card/LICENSE_DATA.md and
       THIRD_PARTY_DATA.md for the required attribution text and the
       historical-naming disclosure. Provenance confidence: STRONG (the
       local trace name and a recorded checksum tie this family

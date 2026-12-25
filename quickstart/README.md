@@ -10,7 +10,7 @@ With PyArrow installed, `python3 load_partition.py` reads one fixed 288,275-byte
 
 ## Evaluation masks
 
-For the complete v1.0 decision view, run `python3 splits.py decision_view.parquet evaluation-masks-v1` with NumPy, pandas and PyArrow installed. The output directory must be new. The two versioned mask directories join on trace name, dataset source, family, capacity, decision request index and horizon. Each processed stream contains exactly 50,000 requests. Do not use adjacent decision rows as successive requests.
+From the repository or ZIP root, follow [decision-view acquisition and mask setup](../REPRODUCE.md#decision-view-and-evaluation-masks). The mask script reads data/decision_view/decision_view.parquet under the chosen local cache. Use a new output path. The two versioned mask directories join on trace name, dataset source, family, capacity, decision request index and horizon. Each processed stream contains exactly 50,000 requests. Do not use adjacent decision rows as successive requests.
 
 The chronological roles use request boundaries 30,000 and 40,000. All three horizons use the same strict guard: the trigger index plus 16 must be less than the role end (30,000, 40,000 or 50,000). These are the matched-policy and chronological calibration partition rules. Their fitted scorers, eligible comparisons and outcomes remain separate.
 

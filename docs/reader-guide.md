@@ -8,11 +8,13 @@ Smoke, the real example, guarded refitting and guarded count arithmetic work in 
 
 ### Start with one decision
 
-From the checkout or extracted ZIP root, run the synthetic check with the standard Python library.
+From either distribution’s root, use the standard library. Two synthetic decisions give one strict pair and one scorer disagreement. Smoke checks 4,224 forced-victim comparisons and executes the notebook code cells. The separately reported 3,168-loss timestamp check used a different validator.
 
-    python3 reader.py smoke
+    python3.12 reader.py smoke
 
-For the real example and guarded comparison, use CPython 3.11.17 on Linux x86-64. Create a fresh environment and install the pinned numerical stack. Certificate verification additionally uses GNU C++17 (tested with GCC 13.3; glibc 2.39).
+Smoke was tested with CPython 3.12.3. The smoke wrapper does not enforce a Python minor version.
+
+For the real example and guarded comparison, use CPython 3.11.17 on Linux x86-64. The non-smoke reader checks Python 3.11 and the pinned numerical package versions. Use the tested patch release below. Guarded refitting always runs certificates and requires g++ with C++17 and IEC 559 long double with at least 64 significand bits (tested with GCC 13.3 and glibc 2.39). The example needs no compiler.
 
     python3.11 -m venv .venv
     .venv/bin/python -m pip install --only-binary=:all: -r examples/guarded-coverage/dependency.lock
@@ -29,9 +31,9 @@ The incoming ID is 5783806464. The suffix is 925152768, 35034587136, 20146611520
     .venv/bin/python reader.py guarded-refit --cache public-cache --out guarded-results
     .venv/bin/python reader.py arithmetic --cells guarded-results/refitted/replay/joint-cells.csv --out counts-results
 
-The first command verifies all 168 candidate partitions, selects the training and validation tickets, fits three horizon-specific models and scores every guarded cell using those new fits. It also derives the marked laws and runs the S2 enclosure, S3 one-sided inversion ceiling and an independent bisection check. The fitted vectors are generated locally and must remain outside a redistributed ZIP. For a disconnected test, stage the verified public cache separately and add `--offline`. Start each operation with an empty output directory.
+The first command verifies all 168 candidate partitions, selects the training and validation tickets, fits three horizon-specific models and scores every guarded cell using those new fits. It also derives the marked laws and runs the S2 enclosure, S3 one-sided inversion ceiling and an independent bisection check. It writes new fitted vectors under `guarded-results/fit-run/refit/`. Neither published distribution bundles fitted vectors. For a disconnected test, stage the verified public cache separately and add `--offline`. Both wrappers default to the cache path `public-cache` under the working directory. For reader.py use a new or empty output directory. For reproduce.py use a new output path.
 
-After the first command finishes, the second command uses its locally generated aggregate table to check margins, ordering probabilities and marked laws. Add `--certificates` to verify weighted coverage from these same counts. The arithmetic route does not establish the provenance of its counts. The guarded joint table is generated locally. To check counts from a separately authorized source, pass its CSV explicitly with `--cells`. See [claims, costs and expected results](../claim-to-command.md), [training and orientation](../examples/guarded-comparison/README.md), [source-to-segment table](../source-segments.csv), [per-family notices](../THIRD_PARTY_DATA.md) and [software license](../LICENSE).
+After the first command finishes, the second command uses its locally generated aggregate table to check margins, ordering probabilities and marked laws. Add `--certificates` to verify weighted coverage from these same counts. The arithmetic route does not establish the provenance of its counts. The guarded joint table is generated locally. To check counts from a separately authorized source, pass its CSV explicitly with `--cells`. The reader verifies input and fit seals, computes scientific outputs, and runs kernel consistency checks. Comparison with independent reference outputs is a separate step. See [claims, costs and expected results](../claim-to-command.md), [training and orientation](../examples/guarded-comparison/README.md), [source-to-segment table](../source-segments.csv), [per-family notices](../THIRD_PARTY_DATA.md) and [software license](../LICENSE).
 
 ### Prospective scoring and weighting
 
@@ -39,7 +41,7 @@ For an independent comparison, follow the checkout’s [public source-to-score p
 
 ### Historical replay
 
-The earlier frozen interface in [REPRODUCE.md](../REPRODUCE.md) requires the authorized archived model and checks its exact digest. New fits have their own provenance. The archived array-replay command additionally requires restricted per-cell losses and dense ranks. Neither input is distributed. The public-ID pair builder supplies an alternative population. Exact historical S0 selection required a private Wiki ordering sidecar: public ordering left 252,384 unmatched oriented identities on each side, all tied.
+The frozen-coefficient interface in [REPRODUCE.md](../REPRODUCE.md) requires the authorized archived model and checks its exact digest. New fits have their own provenance. The archived array-replay command additionally requires restricted per-cell losses and dense ranks. Neither input is distributed. The public-ID pair builder supplies an alternative population. Exact historical S0 selection required a private Wiki ordering sidecar: public ordering left 252,384 unmatched oriented identities on each side, all tied.
 
 In the base Git tree, the two historical scripts [regenerate_pairwise.py](https://github.com/SoroushVahidi/lafc-evict-dataset/blob/29e8c1713c192120f0eca219e522dd0c2298e7e0/analysis/pairwise_provenance_repair_20260913/scripts/regenerate_pairwise.py) and [regenerate_pairwise_v2.py](https://github.com/SoroushVahidi/lafc-evict-dataset/blob/29e8c1713c192120f0eca219e522dd0c2298e7e0/analysis/pairwise_provenance_repair_20260913/scripts/regenerate_pairwise_v2.py) assume v0.1 and the author's former directory layout. Treat them as archival. The extracted reader is self-contained and omits those scripts. Default Hub main describes a legacy release; follow [the five-family pin](https://huggingface.co/datasets/SoroushVahidi/lafc-evict/tree/37173bc96de2a615455bf9713bb90d846156af29) or verify AWS v1.0 objects against that revision's manifest.
 

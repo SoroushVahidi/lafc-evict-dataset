@@ -20,8 +20,8 @@ license's attribution/notice requirements.
 - **Source:** https://github.com/twitter/cache-trace
 - **License:** Creative Commons Attribution 4.0 International (CC BY 4.0)
 - **Associated publication:** Yang, Yue, and Rashmi, "A Large-Scale
-  Analysis of Hundreds of In-Memory Cache Clusters at Twitter," OSDI 2020
-  (cited in the Performance Evaluation manuscript as `yang2020twemcache`).
+  Analysis of Hundreds of In-Memory Cache Clusters at Twitter," OSDI 2020,
+  pp. 191–208. https://www.usenix.org/conference/osdi20/presentation/yang
 
 LAFC-Evict's derived supervision under the internal family key `twemcache`
 includes transformed information derived from Twitter's own anonymized
@@ -67,10 +67,12 @@ License 2.0 (attribution and notice preservation).
 - **License:** Creative Commons Attribution 4.0 International (CC BY 4.0)
   -- stated directly by the source repository: "The trace data and
   document are licensed under CC-4.0."
-- **Associated publication:** the IISWC 2020 paper on Alibaba Cloud block
-  storage workloads referenced from the source repository above (exact
-  bibliographic metadata not independently re-verified in this pass;
-  confirm before citing it formally in the manuscript bibliography).
+- **Associated publication:** Jinhong Li, Qiuping Wang, Patrick P. C. Lee and
+  Chao Shi, “An In-Depth Analysis of Cloud Block Storage Workloads in
+  Large-Scale Production,” IISWC 2020, pp. 37–47.
+  https://doi.org/10.1109/IISWC50251.2020.00013
+- The cacheMon plain-text prefix reproduces the retained head after adding
+  the recorded header. The particular copy downloaded in June is unknown.
 
 **Historical naming disclosure (important):** `cloudphysics` is an
 internal legacy identifier, embedded throughout this project's committed
@@ -90,7 +92,7 @@ manifests, and evidence paths.
 ## Wiki2018
 
 - **Provider:** Wikimedia Foundation
-- **Source:** https://dumps.wikimedia.org/other/pageviews/
+- **Source:** https://dumps.wikimedia.org/other/pageviews/readme.html
 - **License:** CC0 1.0 Universal (public domain dedication)
 
 See `docs/WIKI2018_PROVENANCE_REVIEW.md` for the full, previously-completed
